@@ -14,7 +14,7 @@ import PrintAllBills from "@/components/PrintAllBills";
 export default function Bills() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const isOwner = user?.role === "OWNER";
+  const isOwner = user?.role === "OWNER" || user?.role === "SUPERADMIN";
 
   const [bills, setBills] = useState<Bill[]>([]);
   const [groups, setGroups] = useState<BillGrouped[]>([]);

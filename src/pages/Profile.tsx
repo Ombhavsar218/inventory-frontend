@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 
 const roleLabels: Record<string, string> = {
+  SUPERADMIN: "Super Admin",
   OWNER: "Owner",
   MARKETING: "Marketing",
   API: "API User",

@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import { useAuth } from "@/contexts/AuthContext";
 import { loginSchema, type LoginFormData } from "@/validations/auth.schema";
 import { useNavigate } from "react-router-dom";
+
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -19,23 +19,18 @@ export default function Login() {
   const {
     register,
     handleSubmit,
-    watch,
-    setValue,
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
       password: "",
-      rememberMe: false,
     },
   });
 
-  const rememberMe = watch("rememberMe");
-
   const onSubmit = async (data: LoginFormData) => {
     try {
-      await login(data.email, data.password, data.rememberMe);
+      await login(data.email, data.password);
       navigate("/dashboard");
     } catch (err: any) {
       alert(
@@ -127,29 +122,6 @@ export default function Login() {
                   {errors.password && (
                     <p className="text-xs text-destructive">{errors.password.message}</p>
                   )}
-                </div>
-
-                {/* Remember Me & Forgot Password */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <Checkbox
-                      id="rememberMe"
-                      checked={rememberMe}
-                      onCheckedChange={(checked) => setValue("rememberMe", checked === true)}
-                    />
-                    <label
-                      htmlFor="rememberMe"
-                      className="text-sm text-muted-foreground cursor-pointer select-none"
-                    >
-                      Remember me
-                    </label>
-                  </div>
-                  <button
-                    type="button"
-                    className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
-                  >
-                    Forgot password?
-                  </button>
                 </div>
 
                 {/* Submit Button */}
