@@ -31,8 +31,15 @@ export default function Bills() {
     fetchData();
   }, [selectedDate]);
 
-  const fetchData = async () => {
-    setLoading(true);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetchData(true);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [selectedDate]);
+
+  const fetchData = async (silent = false) => {
+    if (!silent) setLoading(true);
     if (isOwner) {
       try {
         const data = await billService.getGrouped(selectedDate);
