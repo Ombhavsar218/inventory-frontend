@@ -102,7 +102,7 @@ export default function CreateBill() {
     setIsSubmitting(true);
     setError("");
     try {
-      const bill = await billService.create({
+      await billService.create({
         shopId: data.shopId,
         date: data.date,
         items: data.items.map((item) => ({
