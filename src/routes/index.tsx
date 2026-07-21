@@ -27,6 +27,8 @@ import BusinessProfile from "@/pages/BusinessProfile";
 import Users from "@/pages/Users";
 import AddUser from "@/pages/AddUser";
 import EditUser from "@/pages/EditUser";
+import About from "@/pages/About";
+import DataManagement from "@/pages/DataManagement";
 
 function DefaultRedirect() {
   const { user } = useAuth();
@@ -75,6 +77,8 @@ export default function AppRouter() {
             <Route path="/users/:id/edit" element={<ProtectedRoute allowedRoles={["SUPERADMIN"]}><EditUser /></ProtectedRoute>} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/settings/business-profile" element={<ProtectedRoute allowedRoles={["OWNER", "SUPERADMIN"]}><BusinessProfile /></ProtectedRoute>} />
+            <Route path="/settings/about" element={<About />} />
+            <Route path="/settings/data-management" element={<DataManagement />} />
             <Route path="/profile" element={<Profile />} />
           </Route>
           <Route path="*" element={<DefaultRedirect />} />

@@ -23,24 +23,23 @@ const navItems = [
 
 export default function Sidebar() {
   const { user } = useAuth();
-
   const filteredNavItems = navItems.filter((item) => item.roles.includes(user?.role || ""));
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-50 hidden lg:flex w-64 flex-col bg-white border-r border-border">
+    <aside className="fixed inset-y-0 left-0 z-50 hidden lg:flex w-[270px] flex-col bg-white border-r" style={{ borderColor: "var(--app-border)" }}>
       {/* Brand */}
-      <div className="flex h-16 items-center gap-3 px-6 border-b border-border">
-        <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center">
-          <Warehouse className="h-5 w-5 text-primary" />
+      <div className="flex items-center gap-3 px-5 py-5" style={{ borderBottom: "none" }}>
+        <div className="w-[42px] h-[42px] rounded-xl flex items-center justify-center" style={{ background: "var(--app-indigo-bg)", color: "var(--app-indigo)" }}>
+          <Warehouse className="h-5 w-5" />
         </div>
         <div>
-          <h1 className="text-lg font-bold text-foreground leading-tight">Total Stock</h1>
-          <p className="text-xs text-muted-foreground leading-none">Inventory Management</p>
+          <h1 className="text-[17px] font-bold leading-tight" style={{ color: "var(--app-text-dark)" }}>Total Stock</h1>
+          <p className="text-[12px] leading-none mt-0.5" style={{ color: "var(--app-text-light)" }}>Inventory Management</p>
         </div>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-4 space-y-1">
+      <nav className="flex-1 px-4 py-3 space-y-1">
         {filteredNavItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -48,14 +47,18 @@ export default function Sidebar() {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                `flex items-center gap-3 px-3.5 py-[11px] rounded-[10px] text-[14.5px] font-medium transition-colors ${
                   isActive
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    ? "font-semibold"
+                    : "hover:bg-gray-50"
                 }`
               }
+              style={({ isActive }) => ({
+                background: isActive ? "var(--app-indigo-bg)" : undefined,
+                color: isActive ? "var(--app-indigo)" : "var(--app-text-mid)",
+              })}
             >
-              <Icon className="h-5 w-5" />
+              <Icon className="h-[19px] w-[19px]" />
               {item.label}
             </NavLink>
           );
